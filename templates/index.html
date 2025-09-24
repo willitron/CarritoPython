@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito De Compras</title>
+</head>
+<body>
+
+    <h1>Carrito de Compras</h1>
+    <p>Introduce los productos que deceas agregar al carrito</p>
+
+    <form action="{{ url_for('procesa') }}" , method="post">
+        <label for="">Producto</label>
+        <input type="text" name="producto" required>
+        <input type="submit" value="Agregar al Carrito">
+    </form>
+
+    <a href="{{ url_for('vaciar') }}">Vaciar El carrito</a>
+
+    <h3>Contenido del carrito</h3>
+    {% if lista %}
+        <ul>
+            <!-- Mostrar los productos del carrito -->
+            {% for item in lista %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>El Carrito esta Vacio</p>
+    {% endif %}
+
+    
+</body>
+</html>
